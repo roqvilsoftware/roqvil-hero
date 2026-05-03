@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Converter — David Roqvil</title>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Conversion libraries (functional dependencies, not styling) -->
+  <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/utif@3.1.0/UTIF.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
+
+  <!-- License system — must run before anything else -->
+  <script src="license.js"></script>
+</head>
+<body>
+
+<!-- Ambient glow layers (purely decorative) -->
+<div class="amb-1" aria-hidden="true"></div>
+<div class="amb-2" aria-hidden="true"></div>
+
+<!-- ── Header ──────────────────────────────────────────────────────────── -->
+<div class="header">
+  <div>
+    <h1><span class="w">Image </span><span class="a">Converter</span></h1>
+    <p class="tagline">Browser-native &middot; No upload &middot; No limits</p>
+  </div>
+  <!-- License badge is injected here by app.js -->
+  <div id="lic-badge-slot"></div>
+</div>
+
+<!-- ── Format tags ─────────────────────────────────────────────────────── -->
+<div class="format-section">
+  <p class="sect-lbl">Accepts</p>
+  <div class="formats-row" style="margin-bottom:6px">
+    <span class="fmt-tag">JPG</span><span class="fmt-tag">PNG</span><span class="fmt-tag">WebP</span>
+    <span class="fmt-tag">HEIC</span><span class="fmt-tag">HEIF</span><span class="fmt-tag">TIFF</span>
+    <span class="fmt-tag">BMP</span><span class="fmt-tag">GIF</span><span class="fmt-tag">SVG</span>
+    <span class="fmt-tag">AVIF</span><span class="fmt-tag">ICO</span>
+  </div>
+  <p class="sect-lbl">Exports to</p>
+  <div class="formats-row">
+    <span class="fmt-tag out">JPG</span><span class="fmt-tag out">PNG</span>
+    <span class="fmt-tag out">WebP</span><span class="fmt-tag out">BMP</span>
+    <span class="fmt-tag out">SVG</span><span class="fmt-tag out">ICO</span>
+    <span class="fmt-tag out">GIF</span>
+  </div>
+</div>
+
+<!-- ── Drop zone ───────────────────────────────────────────────────────── -->
+<div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+  <span class="drop-icon">🗂️</span>
+  <p class="drop-label">Drop images here</p>
+  <p class="drop-hint">JPG &middot; PNG &middot; WebP &middot; HEIC &middot; TIFF &middot; BMP &middot; GIF &middot; SVG &middot; AVIF &middot; ICO</p>
+  <input type="file" id="file-input" accept="image/*,.heic,.heif,.tiff,.tif,.bmp,.ico" multiple>
+</div>
+
+<!-- ── Controls ────────────────────────────────────────────────────────── -->
+<div class="controls" id="controls" style="display:none">
+  <div class="ctrl-group">
+    <span class="ctrl-label">Convert to</span>
+    <select id="out-format">
+      <option value="image/jpeg">JPG</option>
+      <option value="image/png">PNG</option>
+      <option value="image/webp">WebP</option>
+      <option value="image/bmp">BMP</option>
+      <option value="image/svg+xml">SVG</option>
+      <option value="image/x-icon">ICO</option>
+      <option value="image/gif">GIF</option>
+    </select>
+  </div>
+  <div class="quality-wrap" id="quality-group">
+    <span class="ctrl-label">Quality &mdash; <span id="q-val">92%</span></span>
+    <div class="quality-row">
+      <input type="range" id="quality" min="0.5" max="1" step="0.05" value="0.92"
+        oninput="document.getElementById('q-val').textContent=Math.round(this.value*100)+'%'">
+    </div>
+  </div>
+</div>
+
+<!-- ── File list ────────────────────────────────────────────────────────── -->
+<div class="file-list" id="file-list"></div>
+
+<!-- ── Actions ─────────────────────────────────────────────────────────── -->
+<div class="actions" id="actions" style="display:none">
+  <button class="btn-primary" id="conv-btn" onclick="convertAll()">Convert All</button>
+  <button class="btn-ghost" onclick="clearAll()">Clear</button>
+</div>
+
+<!-- ── Footer ───────────────────────────────────────────────────────────── -->
+<div class="footer">
+  <div class="brand">
+    <span>&copy;</span>
+    <span id="copy-year"></span>
+    <span class="brand-copy">David Roqvil</span>
+  </div>
+  <span class="summary" id="summary"></span>
+</div>
+
+<!-- App logic (deferred until DOM is ready) -->
+<script src="app.js" defer></script>
+
+</body>
+</html>
